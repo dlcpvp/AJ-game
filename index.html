@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e0b13" />
+    <meta
+      name="description"
+      content="TRANSOCKS 裂隙航线。重返 2021 年的纵向街机射击游戏。"
+    />
+    <title>TRANSOCKS · 裂隙航线</title>
+    <link rel="icon" href="image/player.png" />
+    <link rel="stylesheet" href="remake/style.css" />
+    <script defer src="remake/data.js"></script>
+    <script defer src="remake/flight.js"></script>
+    <script defer src="remake/renderer.js"></script>
+    <script defer src="remake/audio.js"></script>
+    <script defer src="remake/ui.js"></script>
+  </head>
+  <body>
+    <svg
+      class="icon-defs"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <symbol id="i-brand" viewBox="0 0 32 32">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M17 3 7 16l1 7 6-4 2 10 4-6v-7l6-3 1-5-7 2-3-7Zm0 9 3 2-3 3-2-2 2-3Z"
+        />
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+        <path d="M3.5 9h17m-12 4 2.5 2.5L8.5 18m5-2.5H17" />
+      </symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24">
+        <path
+          d="M8 4h8v6a4 4 0 0 1-8 0V4Zm4 10v5m-4 1h8M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4"
+        />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+        <path class="fill-back" d="M7 4v4m9 2v4m-7 2v4" />
+      </symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24">
+        <path
+          d="M4 9h4l5-4v14l-5-4H4V9Zm12-1a5 5 0 0 1 0 8m2-10a8 8 0 0 1 0 12"
+        />
+      </symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24">
+        <path d="M4 9h4l5-4v14l-5-4H4V9Zm12 1 5 5m0-5-5 5" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="m8 5 11 7-11 7V5Z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-keys" viewBox="0 0 24 24">
+        <rect x="3" y="6" width="18" height="12" rx="2" />
+        <path d="M7 10h.1m3.2 0h.1m3.2 0h.1m3.2 0h.1M7 14h.1m3.2 0h6.7" />
+      </symbol>
+      <symbol id="i-orbit" viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="7" />
+        <ellipse
+          cx="16"
+          cy="16"
+          rx="14"
+          ry="4.3"
+          transform="rotate(-30 16 16)"
+        />
+        <path d="M25 4v4m-2-2h4M6 23v5m-2.5-2.5h5" />
+      </symbol>
+      <symbol id="i-timer" viewBox="0 0 32 32">
+        <circle cx="16" cy="17" r="9.5" />
+        <path d="M13 3.5h6m-3 0v4m8 2 2-2M16 12v5l4 2M4 13H2m3 5H2m4 5H4" />
+      </symbol>
+      <symbol id="i-up-right" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M8 7h9v9" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="m9 6 6 6-6 6" />
+      </symbol>
+      <symbol id="i-full" viewBox="0 0 24 24">
+        <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <path d="M9 6v12m6-12v12" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3 4 7v5c0 4 3.5 7 8 9 4.5-2 8-5 8-9V7l-8-4Z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="m13 2-8 12h6l-1 8 9-12h-6l1-8Z" />
+      </symbol>
+      <symbol id="i-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7" />
+        <path d="M12 2v5m0 10v5M2 12h5m10 0h5" />
+      </symbol>
+    </svg>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button
+          class="brand"
+          id="homeButton"
+          type="button"
+          aria-label="TRANSOCKS 飞行甲板"
+        >
+          <span class="brand-mark"
+            ><svg><use href="#i-brand" /></svg
+          ></span>
+          <span>TRANSOCKS<span class="brand-caption">街机飞行甲板</span></span>
+        </button>
+        <nav aria-label="主菜单">
+          <button
+            class="nav-button active"
+            id="deckButton"
+            type="button"
+            aria-current="page"
+          >
+            <svg><use href="#i-grid" /></svg><span>飞行甲板</span>
+          </button>
+          <button class="nav-button" id="recordsButton" type="button">
+            <svg><use href="#i-trophy" /></svg><span>飞行记录</span>
+          </button>
+        </nav>
+        <div class="header-actions">
+          <button
+            class="icon-button"
+            id="audioButton"
+            type="button"
+            aria-label="静音"
+            title="静音"
+          >
+            <svg><use href="#i-volume" /></svg>
+          </button>
+          <button
+            class="icon-button"
+            id="settingsButton"
+            type="button"
+            aria-label="设置"
+            title="设置"
+          >
+            <svg><use href="#i-settings" /></svg>
+          </button>
+          <button
+            class="icon-button"
+            id="fullButton"
+            type="button"
+            aria-label="全屏"
+            title="全屏"
+          >
+            <svg><use href="#i-full" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="deck" id="deck">
+        <div class="hero">
+          <div class="hero-status"><span></span> 系统就绪</div>
+          <div class="hero-copy">
+            <div class="edition"><span></span> 2021 原作重制</div>
+            <h1>TRANSOCKS</h1>
+            <h2>裂隙航线</h2>
+            <p id="heroSummary">穿过三道战线，击破封锁航道的主舰。</p>
+            <div class="hero-actions">
+              <button
+                type="button"
+                class="button primary launch"
+                id="launchButton"
+              >
+                <svg><use href="#i-play" /></svg>开始出击 <kbd>↵</kbd>
+              </button>
+              <button type="button" class="button secondary" id="guideButton">
+                <svg><use href="#i-keys" /></svg>操作指南
+              </button>
+            </div>
+          </div>
+          <div class="hero-telemetry" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <section class="mode-section" aria-labelledby="modeHeading">
+          <div class="section-heading">
+            <h2 id="modeHeading">任务选择</h2>
+            <span class="deck-best"
+              ><svg><use href="#i-trophy" /></svg> 本地最高分
+              <strong id="deckBest">000000</strong></span
+            >
+          </div>
+          <div class="mode-grid" role="group" aria-label="游戏模式">
+            <button
+              class="mode-card campaign-card selected"
+              type="button"
+              data-mode="campaign"
+              aria-pressed="true"
+            >
+              <span class="mode-art"
+                ><svg><use href="#i-orbit" /></svg
+              ></span>
+              <span class="mode-copy"
+                ><strong>裂隙战役</strong
+                ><span>三段航线 · 三场主舰战</span></span
+              >
+              <span class="mode-state"
+                ><span class="selection-dot"></span
+              ></span>
+            </button>
+            <button
+              class="mode-card arcade-card"
+              type="button"
+              data-mode="arcade"
+              aria-pressed="false"
+            >
+              <span class="mode-art"
+                ><svg><use href="#i-timer" /></svg
+              ></span>
+              <span class="mode-copy"
+                ><strong>经典限时</strong
+                ><span>120 秒抢分 · 原版机体与配乐</span></span
+              >
+              <span class="mode-state"
+                ><span class="selection-dot"></span
+              ></span>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <section id="flight" class="flight" aria-label="飞行任务" hidden>
+        <div class="flight-heading">
+          <div>
+            <div class="eyebrow" id="flightMode"></div>
+            <h2 id="flightName"></h2>
+          </div>
+          <div class="flight-heading-actions">
+            <button
+              class="button secondary small"
+              id="pauseButton"
+              type="button"
+            >
+              <svg><use href="#i-pause" /></svg>暂停 <kbd>Esc</kbd>
+            </button>
+          </div>
+        </div>
+        <div class="flight-grid">
+          <div class="arena" id="arena">
+            <canvas id="gameCanvas" aria-label="纵向射击战场"
+              >此浏览器需要支持 Canvas 2D 才能运行游戏。</canvas
+            >
+            <div id="bossHud" class="boss-hud" hidden>
+              <div>
+                <span><i></i><span id="bossName"></span></span
+                ><span id="bossPhase"></span>
+              </div>
+              <div
+                class="boss-meter"
+                role="meter"
+                id="bossMeter"
+                aria-label="主舰耐久"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="100"
+              >
+                <span id="bossFill"></span>
+              </div>
+            </div>
+            <div id="callout" class="callout" hidden>
+              <div id="calloutLabel"></div>
+              <strong id="calloutTitle"></strong><span id="calloutBody"></span>
+            </div>
+          </div>
+          <aside class="instrument-panel" aria-label="飞行仪表">
+            <div class="instrument score-instrument">
+              <span class="instrument-label"
+                ><svg><use href="#i-target" /></svg>任务得分</span
+              >
+              <strong class="instrument-number" id="scoreHud">000000</strong>
+              <div class="combo-row">
+                <span id="streakHud">连击 0</span><b id="multiplierHud">×1</b>
+              </div>
+              <div class="micro-meter"><span id="comboFill"></span></div>
+            </div>
+            <div class="instrument status-instrument">
+              <div class="gauge">
+                <div>
+                  <span class="instrument-label"
+                    ><svg><use href="#i-shield" /></svg>护盾</span
+                  ><strong id="shieldHud">100%</strong>
+                </div>
+                <div
+                  class="meter shield-meter"
+                  role="meter"
+                  id="shieldMeter"
+                  aria-label="护盾"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="100"
+                >
+                  <span id="shieldFill"></span>
+                </div>
+              </div>
+              <div class="gauge">
+                <div>
+                  <span class="instrument-label"
+                    ><svg><use href="#i-bolt" /></svg>相位脉冲</span
+                  ><strong id="pulseHud">45%</strong>
+                </div>
+                <div
+                  class="meter pulse-meter"
+                  role="meter"
+                  id="pulseMeter"
+                  aria-label="脉冲充能"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="45"
+                >
+                  <span id="pulseFill"></span>
+                </div>
+              </div>
+              <div class="weapon-row">
+                <span>火力等级</span><strong id="weaponHud">I</strong>
+              </div>
+            </div>
+            <div class="instrument route-instrument">
+              <div class="route-top">
+                <span class="instrument-label" id="progressLabel">航线进度</span
+                ><strong id="progressHud">01 / 03</strong>
+              </div>
+              <ol class="route-list" id="routeList"></ol>
+              <div class="micro-meter time-meter" id="timeMeter" hidden>
+                <span id="timeFill"></span>
+              </div>
+              <div class="encounter">
+                <div>
+                  <span id="encounterLabel"></span
+                  ><strong id="encounterValue"></strong>
+                </div>
+                <div class="micro-meter"><span id="encounterFill"></span></div>
+              </div>
+            </div>
+            <div class="instrument briefing-instrument">
+              <span class="instrument-label" id="briefingLabel">当前指令</span>
+              <p id="briefingHud"></p>
+            </div>
+          </aside>
+        </div>
+        <div class="flight-controls">
+          <div class="keyboard-hints">
+            <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 移动</span
+            ><span><kbd>Z</kbd> 射击</span><span><kbd>Shift</kbd> 精密移动</span
+            ><span><kbd>X</kbd> 相位脉冲</span>
+          </div>
+          <div class="touch-hints">
+            <span>拖动机体 · 自动射击</span
+            ><button
+              class="button secondary small"
+              id="touchPulse"
+              type="button"
+            >
+              <svg><use href="#i-bolt" /></svg>脉冲
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>TRANSOCKS <span class="footer-dot"></span> 2021 原作 / 重制版</span>
+      <button class="text-button" type="button" id="creditsButton">
+        制作名单 <svg><use href="#i-up-right" /></svg>
+      </button>
+    </footer>
+
+    <dialog id="overlay" aria-labelledby="dialogTitle">
+      <div class="dialog-shell">
+        <button
+          class="icon-button dialog-close"
+          id="closeDialog"
+          aria-label="关闭"
+          type="button"
+        >
+          <svg><use href="#i-close" /></svg>
+        </button>
+        <div id="dialogContent"></div>
+      </div>
+    </dialog>
+  </body>
+</html>
