@@ -1,0 +1,15 @@
+{
+  "name": "transocks-reawakened",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TRANSOCKS 星火归途 — an offline, single-file arcade remaster",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node tools/serve.mjs",
+    "test": "node tests/game.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.0",
+    "prettier": "3.9.10"
+  }
+}
